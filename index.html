@@ -79,6 +79,16 @@
   .tl .t small{display:block;color:var(--sub);font-weight:400;font-size:10px}
   .tl .c{font-size:14px}
   .tl .c .sub{color:var(--sub);font-size:12px;display:block;margin-top:2px}
+  /* 每日方位总览 */
+  .overview{display:flex;gap:13px;align-items:center;background:var(--chip);border:1px solid var(--line);
+    border-radius:14px;padding:11px 13px;margin:0 0 16px}
+  .overview .ov-map{width:140px;flex:none}
+  .overview .ov-map svg{width:140px;height:auto;display:block;background:transparent}
+  .overview .ov-txt{flex:1;min-width:0}
+  .overview .ov-h{font-size:11px;color:var(--sub);letter-spacing:1px;margin-bottom:5px}
+  .overview .ov-d{font-size:13px;line-height:1.6;color:var(--ink)}
+  .overview .ov-c{font-size:11px;color:var(--sub);margin-top:7px;line-height:1.5}
+  .overview .ov-c b{color:var(--brand)}
   .minimap{margin:12px 0 8px;background:var(--mapbg);border:1px solid var(--line);border-radius:12px;padding:8px 4px;overflow-x:auto}
   .navrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
   .navbtn{display:inline-block;text-decoration:none;background:var(--brand2);color:#fff;font-size:12px;
@@ -268,14 +278,22 @@
   <!-- D1 -->
   <details class="day" open>
     <summary><span class="d">D1</span> 1/16（六）抵达旭川 <span class="arrow">›</span></summary>
-    <div class="daybody">
+    <div class="daybody"><div class="overview" data-area="旭川市内" data-color="#c8482e" data-path="0>1>2" data-points='[["旭川机场","Asahikawa Airport",44,44],["旭川站·酒店","Asahikawa Station",150,108],["平和通买物公园","Heiwadori Shopping Park Asahikawa",238,156]]'>
+      <div class="ov-map"></div>
+      <div class="ov-txt">
+        <div class="ov-h">今日区域 · 旭川市内</div>
+        <div class="ov-d">落地后在<b>旭川市内</b>移动：机场 → 酒店 → 平和通买物公园，当天不排远途。</div>
+        <div class="ov-c">📍 点地图上的<span style="color:var(--brand)">圆点</span>可直接导航　｜　城市间移动见下方时间线，地图不绘</div>
+      </div>
+    </div>
+      
       <div class="minimap" data-stops='[["浦东T2","Shanghai Pudong Airport Terminal 2"],["羽田T3","Haneda Airport Terminal 3"],["旭川机场","Asahikawa Airport"],["旭川市区","Asahikawa Station"]]' data-color="#c8482e"></div>
       <div class="tl">
         <div class="it"><div class="t">02:35<small>北京 UTC+8</small></div><div class="c"><a class="place" data-d="Shanghai Pudong International Airport">上海浦东 T2</a> 起飞 · NH968<span class="sub">建议提前 2h 到机场</span></div></div>
         <div class="it"><div class="t">06:15<small>日本 UTC+9</small></div><div class="c">抵 <a class="place" data-d="Haneda Airport Terminal 3">羽田 T3</a>，入境、领行李后转 T2<span class="sub">转机约 6 小时，时间充裕；T3→T2 有接驳</span></div></div>
         <div class="it"><div class="t">12:15<small>日本 UTC+9</small></div><div class="c">羽田 T2 起飞 · NH4783 / HD083</div></div>
         <div class="it"><div class="t">13:50<small>日本 UTC+9</small></div><div class="c">抵 <a class="place" data-d="Asahikawa Airport">旭川机场</a> → KOKO HOTEL 入住<span class="sub">机场到市区可搭巴士；当天不再排景点</span></div></div>
-        <div class="it"><div class="t">晚上<small>日本 UTC+9</small></div><div class="c">旭川市区散步、吃拉面<span class="sub">平和通买物公园就在站前</span></div></div>
+        <div class="it"><div class="t">晚上<small>日本 UTC+9</small></div><div class="c">旭川市区散步、吃拉面<span class="sub"><a class="place" data-d="Heiwadori Shopping Park, Asahikawa">平和通买物公园</a>就在站前</span></div></div>
       </div>
       <div class="navrow"><a class="navbtn" data-o="Asahikawa Airport" data-d="KOKO HOTEL Asahikawa Station" data-m="transit">全天导航 ↗</a></div>
     </div>
@@ -283,32 +301,50 @@
 
   <!-- D2 -->
   <details class="day">
-    <summary><span class="d">D2</span> 1/17（日）旭山动物园 <span class="arrow">›</span></summary>
-    <div class="daybody">
-      <div class="minimap" data-stops='[["旭川站","Asahikawa Station"],["旭山动物园","Asahiyama Zoo"]]' data-color="#c8482e"></div>
-      <div class="tl">
-        <div class="it"><div class="t">10:30<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Asahiyama Zoo">旭山动物园</a> 开园（冬季至 15:30，最终入园 15:00）<span class="sub">站前 6 号乘车处搭 41/47 号巴士约 40 分钟</span></div></div>
-        <div class="it"><div class="t">白天<small>日本 UTC+9</small></div><div class="c">看企鹅散步（冬季招牌）＋北极熊、海豹行动展示<span class="sub">预留 3–4 小时；雪地行走放慢脚步</span></div></div>
-        <div class="it"><div class="t">15:30<small>日本 UTC+9</small></div><div class="c">返回旭川市区，晚餐、整理行李</div></div>
+    <summary><span class="d">D2</span> 1/17（日）美瑛青池·白须瀑布 <span class="arrow">›</span></summary>
+    <div class="daybody"><div class="overview" data-area="美瑛·白金地区" data-color="#c8482e" data-path="0>1>2>0" data-points='[["旭川站","Asahikawa Station",48,40],["白金青池","Shirogane Blue Pond",140,96],["白须瀑布·白金温泉","Shirahige Waterfall Hokkaido",226,154]]'>
+      <div class="ov-map"></div>
+      <div class="ov-txt">
+        <div class="ov-h">今日区域 · 美瑛·白金地区</div>
+        <div class="ov-d">当天在<b>旭川周边的美瑛白金</b>：旭川站 → 青池 → 白须瀑布，往返旭川。</div>
+        <div class="ov-c">📍 点圆点可直接导航　｜　旭川↔美瑛的巴士不在图上绘制，见时间线</div>
       </div>
-      <div class="navrow"><a class="navbtn" data-o="Asahikawa Station" data-d="Asahiyama Zoo" data-m="transit">全天导航 ↗</a></div>
+    </div>
+      
+      <div class="minimap" data-stops='[["旭川站前","Asahikawa Station"],["白金青池","Shirogane Blue Pond"],["白金温泉·白须瀑布","Shirahige Waterfall Hokkaido"]]' data-color="#c8482e"></div>
+      <div class="tl">
+        <div class="it"><div class="t">09:40<small>日本 UTC+9</small></div><div class="c">旭川站前 <b>9 号乘车处</b>搭道北巴士 39 号（¥1,630）<span class="sub">不收 IC 卡，备现金或感应信用卡；今天住旭川，轻装出发</span></div></div>
+        <div class="it"><div class="t">10:56<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Shirogane Blue Pond">白金青池</a> 木栈道散步 30–40 分钟</div></div>
+        <div class="it"><div class="t">12:16<small>日本 UTC+9</small></div><div class="c">搭 39 号到 <a class="place" data-d="Shirahige Waterfall Hokkaido">白金温泉·白须瀑布</a>，午餐、可泡汤<span class="sub">瀑布步行约 3 分钟，冬季雾凇＋蓝冰最美</span></div></div>
+        <div class="it"><div class="t">14:40<small>日本 UTC+9</small></div><div class="c">白金温泉末班车 → <b>16:07 回到旭川站</b><span class="sub">当天最后一班直达，别错过；今天不用赶车，从容些</span></div></div>
+        <div class="it"><div class="t">傍晚<small>日本 UTC+9</small></div><div class="c">旭川市区晚餐、休息，整理行李</div></div>
+      </div>
+      <div class="navrow"><a class="navbtn" data-o="Asahikawa Station" data-d="Shirahige Waterfall Hokkaido" data-w="Shirogane Blue Pond" data-m="transit">全天导航 ↗</a></div>
     </div>
   </details>
 
   <!-- D3 -->
   <details class="day">
-    <summary><span class="d">D3</span> 1/18（一）美瑛青池 → 札幌 <span class="arrow">›</span></summary>
-    <div class="daybody">
-      <div class="minimap" data-stops='[["旭川站前","Asahikawa Station"],["白金青池","Shirogane Blue Pond"],["白金温泉·白须瀑布","Shirahige Waterfall Hokkaido"],["札幌站","Sapporo Station"]]' data-color="#c8482e"></div>
+    <summary><span class="d">D3</span> 1/18（一）旭山动物园 → 札幌 <span class="arrow">›</span></summary>
+    <div class="daybody"><div class="overview" data-area="旭川市内" data-color="#c8482e" data-path="0>1>0" data-points='[["旭川站","Asahikawa Station",84,128],["旭山动物园","Asahiyama Zoo",216,56]]'>
+      <div class="ov-map"></div>
+      <div class="ov-txt">
+        <div class="ov-h">今日区域 · 旭川市内</div>
+        <div class="ov-d">上午在<b>旭川市内</b>往返动物园；傍晚搭 JR 南下札幌（长途铁路见时间线，地图不绘）。</div>
+        <div class="ov-c">📍 点圆点可直接导航　｜　旭川→札幌 JR 不在图上绘制</div>
+      </div>
+    </div>
+      
+      <div class="minimap" data-stops='[["旭川站","Asahikawa Station"],["旭山动物园","Asahiyama Zoo"],["札幌站","Sapporo Station"]]' data-color="#c8482e"></div>
       <div class="tl">
-        <div class="it"><div class="t">09:40<small>日本 UTC+9</small></div><div class="c">旭川站前 <b>9 号乘车处</b>搭道北巴士 39 号（¥1,630）<span class="sub">不收 IC 卡，备现金或感应信用卡；行李寄酒店</span></div></div>
-        <div class="it"><div class="t">10:56<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Shirogane Blue Pond">白金青池</a> 木栈道散步 30–40 分钟</div></div>
-        <div class="it"><div class="t">12:16<small>日本 UTC+9</small></div><div class="c">搭 39 号到 <a class="place" data-d="Shirahige Waterfall Hokkaido">白金温泉·白须瀑布</a>，午餐、可泡汤<span class="sub">瀑布步行约 3 分钟，冬季雾凇＋蓝冰最美</span></div></div>
-        <div class="it"><div class="t">14:40<small>日本 UTC+9</small></div><div class="c">白金温泉末班车 → <b>16:07 回到旭川站</b>（取行李）<span class="sub">这是当天最后一班直达，别错过</span></div></div>
+        <div class="it"><div class="t">10:30<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Asahiyama Zoo">旭山动物园</a> 开园（门票 ¥1,000，冬季至 15:30，最终入园 15:00）<span class="sub">站前 6 号乘车处搭 41/47 号巴士约 40 分钟，¥670</span></div></div>
+        <div class="it"><div class="t">11:00<small>日本 UTC+9</small></div><div class="c"><b>企鹅散步</b>（冬季招牌第一场）＋北极熊、海豹行动展示<span class="sub">提前半小时卡位；14:30 还有第二场可选</span></div></div>
+        <div class="it"><div class="t">白天<small>日本 UTC+9</small></div><div class="c">逛园、午餐，企鹅馆水中隧道、海豹馆<span class="sub">预留 4–5 小时；雪地坡道多，穿防滑鞋</span></div></div>
+        <div class="it"><div class="t">16:10<small>日本 UTC+9</small></div><div class="c">闭园后搭巴士回旭川站，取行李、晚餐<span class="sub">行李寄酒店前台或站前投币柜</span></div></div>
         <div class="it"><div class="t">19:00<small>日本 UTC+9</small></div><div class="c"><b>JR 神威 40 号</b> 旭川 → 札幌（约 1h25m）→ <b>20:25 到札幌</b><span class="tag need">需提前划位</span><span class="sub">全车指定席；Ekinet 提前买「特急とくだ値」最低 ¥2,440</span></div></div>
       </div>
       <div class="navrow">
-        <a class="navbtn" data-o="Asahikawa Station" data-d="Sapporo Station" data-w="Shirogane Blue Pond|Shirahige Waterfall Hokkaido" data-m="driving">全天导航 ↗</a>
+        <a class="navbtn" data-o="Asahikawa Station" data-d="Sapporo Station" data-w="Asahiyama Zoo" data-m="transit">全天导航 ↗</a>
         <a class="navbtn ghost" href="https://www.google.com/maps/dir/?api=1&origin=Asahikawa%20Station&destination=Sapporo%20Station&travelmode=transit" target="_blank" rel="noopener">JR 段导航 ↗</a>
       </div>
     </div>
@@ -317,11 +353,19 @@
   <!-- D4 -->
   <details class="day">
     <summary><span class="d">D4</span> 1/19（二）小樽 <span class="arrow">›</span></summary>
-    <div class="daybody">
+    <div class="daybody"><div class="overview" data-area="小樽市内" data-color="#1f6f8b" data-path="0>1>2>3" data-points='[["小樽站","Otaru Station",46,152],["小樽运河","Otaru Canal",112,112],["堺町通","Sakaimachi Dori Otaru",184,72],["音乐盒堂","Otaru Orgel Doh Music Box Museum",240,40]]'>
+      <div class="ov-map"></div>
+      <div class="ov-txt">
+        <div class="ov-h">今日区域 · 小樽市内</div>
+        <div class="ov-d">当天在<b>小樽市内</b>步行串联：小樽站 → 运河 → 堺町通 → 音乐盒堂。</div>
+        <div class="ov-c">📍 点圆点可直接导航　｜　札幌→小樽 JR 不在图上绘制，见时间线</div>
+      </div>
+    </div>
+      
       <div class="minimap" data-stops='[["札幌站","Sapporo Station"],["小樽站","Otaru Station"],["小樽运河","Otaru Canal"],["堺町通","Sakaimachi Dori Otaru"]]' data-color="#1f6f8b"></div>
       <div class="tl">
         <div class="it"><div class="t">上午<small>日本 UTC+9</small></div><div class="c">札幌站搭 <b>JR 快速 Airport</b> 至小樽（32 分钟，¥800）<span class="sub">冬季日照短，上午到、下午早回</span></div></div>
-        <div class="it"><div class="t">白天<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Otaru Canal">小樽运河</a> → <a class="place" data-d="Sakaimachi Dori Otaru">堺町通</a> → 音乐盒堂、堺町散步<span class="sub">雪景运河＋煤气灯，路面结冰穿防滑鞋</span></div></div>
+        <div class="it"><div class="t">白天<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Otaru Canal">小樽运河</a> → <a class="place" data-d="Sakaimachi Dori Otaru">堺町通</a> → <a class="place" data-d="Otaru Orgel Doh Music Box Museum">音乐盒堂</a>、堺町散步<span class="sub">雪景运河＋煤气灯，路面结冰穿防滑鞋</span></div></div>
         <div class="it"><div class="t">下午<small>日本 UTC+9</small></div><div class="c">视天气返回札幌，市区晚餐</div></div>
       </div>
       <div class="navrow"><a class="navbtn" data-o="Sapporo Station" data-d="Sakaimachi Dori Otaru" data-w="Otaru Canal" data-m="walking">全天导航 ↗</a></div>
@@ -331,13 +375,21 @@
   <!-- D5 -->
   <details class="day">
     <summary><span class="d">D5</span> 1/20（三）登别·洞爷湖一日游 <span class="arrow">›</span></summary>
-    <div class="daybody">
+    <div class="daybody"><div class="overview" data-area="登别·洞爷湖" data-color="#2f8f5b" data-path="0>1>2>3" data-points='[["登别地狱谷","Noboribetsu Jigokudani",44,48],["昭和新山","Showa Shinzan",136,74],["有珠山缆车","Mount Usu Ropeway",196,64],["洞爷湖","Lake Toya",230,158]]'>
+      <div class="ov-map"></div>
+      <div class="ov-txt">
+        <div class="ov-h">今日区域 · 登别·洞爷湖</div>
+        <div class="ov-d">一日游在<b>登别—洞爷湖</b>区域串联：地狱谷 → 昭和新山 → 有珠山缆车 → 洞爷湖。</div>
+        <div class="ov-c">📍 点圆点可直接导航　｜　札幌往返的巴士不在图上绘制，见时间线</div>
+      </div>
+    </div>
+      
       <div class="minimap" data-stops='[["札幌北口集合","JR Sapporo Station North Exit"],["登别地狱谷","Noboribetsu Jigokudani"],["昭和新山","Showa Shinzan"],["洞爷湖","Lake Toya"]]' data-color="#2f8f5b"></div>
       <div class="tl">
         <div class="it"><div class="t">07:40<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="JR Sapporo Station North Exit">札幌北口集合</a>，07:50 准时发车（过时不候）<span class="sub">住京阪酒店步行到札幌站约 5 分钟，建议 07:25 出发</span></div></div>
         <div class="it"><div class="t">09:50<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Noboribetsu Jigokudani">登别地狱谷</a>（约 40 分钟）</div></div>
         <div class="it"><div class="t">11:30<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Showa Shinzan">昭和新山</a> · <b>有珠山缆车 ¥2,000/人</b>（约 100 分钟）<span class="tag need">需现场付费</span><span class="sub">已选缆车，跳过熊牧场；火山风大看天气</span></div></div>
-        <div class="it"><div class="t">13:20<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Lake Toya">洞爷湖湖畔</a> → Lake Hill Farm → 展望台 → 冬季雪乐园（可自费雪地摩托）</div></div>
+        <div class="it"><div class="t">13:20<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Lake Toya">洞爷湖湖畔</a> → <a class="place" data-d="Lake Hill Farm Hokkaido">Lake Hill Farm</a> → <a class="place" data-d="Mount Usu Ropeway Observation Deck">展望台</a> → 冬季雪乐园（可自费雪地摩托）</div></div>
         <div class="it"><div class="t">18:00<small>日本 UTC+9</small></div><div class="c">回到札幌集合点解散</div></div>
       </div>
       <div class="navrow"><a class="navbtn" data-o="Hotel Keihan Sapporo" data-d="JR Sapporo Station North Exit" data-m="walking">到集合点导航 ↗</a></div>
@@ -347,10 +399,18 @@
   <!-- D6 -->
   <details class="day">
     <summary><span class="d">D6</span> 1/21（四）札幌购物 → 函馆 <span class="arrow">›</span></summary>
-    <div class="daybody">
+    <div class="daybody"><div class="overview" data-area="札幌市内" data-color="#e0942f" data-path="" data-points='[["狸小路","Tanukikoji Shopping Street",56,146],["札幌站·JR Tower","JR Tower Sapporo",150,52],["北海道神宫","Hokkaido Shrine",240,130]]'>
+      <div class="ov-map"></div>
+      <div class="ov-txt">
+        <div class="ov-h">今日区域 · 札幌市内</div>
+        <div class="ov-d">上午在<b>札幌市内</b>购物，狸小路 / JR Tower / 北海道神宫择一；傍晚 JR 南下函馆（见时间线，地图不绘）。</div>
+        <div class="ov-c">📍 点圆点可直接导航　｜　札幌→函馆 JR 不在图上绘制</div>
+      </div>
+    </div>
+      
       <div class="minimap" data-stops='[["札幌","Sapporo Station"],["登别(沿线)","Noboribetsu Station"],["函馆","Hakodate Station"]]' data-color="#e0942f"></div>
       <div class="tl">
-        <div class="it"><div class="t">上午<small>日本 UTC+9</small></div><div class="c">札幌市区购物（退房，行李寄酒店前台或站前投币柜）<span class="sub">狸小路、JR Tower、北海道神宫择一</span></div></div>
+        <div class="it"><div class="t">上午<small>日本 UTC+9</small></div><div class="c">札幌市区购物（退房，行李寄酒店前台或站前投币柜）<span class="sub"><a class="place" data-d="Tanukikoji Shopping Street">狸小路</a>、<a class="place" data-d="JR Tower Sapporo">JR Tower</a>、<a class="place" data-d="Hokkaido Shrine">北海道神宫</a>择一</span></div></div>
         <div class="it"><div class="t">16:51<small>日本 UTC+9</small></div><div class="c"><b>JR 特急北斗 20 号</b> 札幌 → 函馆（约 3h48m）→ <b>20:39 到函馆</b><span class="tag need">需提前划位</span><span class="sub">全车指定席，2-2 座位有行李架</span></div></div>
         <div class="it"><div class="t">20:39<small>日本 UTC+9</small></div><div class="c">入住东横 INN（步行约 2 分钟）<span class="sub">晚到建议提前告知酒店；前台 24h</span></div></div>
       </div>
@@ -363,13 +423,21 @@
   <!-- D7 -->
   <details class="day">
     <summary><span class="d">D7</span> 1/22（五）函馆市内＋夜景 <span class="arrow">›</span></summary>
-    <div class="daybody">
+    <div class="daybody"><div class="overview" data-area="函馆市内" data-color="#7a4fb5" data-path="0>1>2>3>4" data-points='[["函馆站","Hakodate Station",92,166],["五棱郭","Goryokaku Tower",44,44],["元町·八幡坂","Yahateizaka Slope Hakodate",142,88],["金森红砖仓库","Kanemori Red Brick Warehouse",180,126],["函馆山缆车","Hakodateyama Ropeway",246,50]]'>
+      <div class="ov-map"></div>
+      <div class="ov-txt">
+        <div class="ov-h">今日区域 · 函馆市内</div>
+        <div class="ov-d">全天在<b>函馆市内</b>：五棱郭 → 元町八幡坂 → 金森红砖仓库 → 函馆山夜景。</div>
+        <div class="ov-c">📍 点圆点可直接导航　｜　市内移动，无跨城铁路</div>
+      </div>
+    </div>
+      
       <div class="minimap" data-stops='[["函馆站","Hakodate Station"],["五棱郭塔","Goryokaku Tower"],["八幡坂","Yahateizaka Slope Hakodate"],["金森红砖仓库","Kanemori Red Brick Warehouse"],["函馆山缆车","Hakodateyama Ropeway"]]' data-color="#7a4fb5"></div>
       <div class="tl">
         <div class="it"><div class="t">09:00<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Goryokaku Tower">五棱郭公园</a>＋<a class="place" data-d="Goryokaku Tower">五棱郭塔</a>（9:00–18:00，塔票 ¥1,200）<span class="sub">函馆站前 2 号站台巴士到「五棱郭公园入口」；别坐 JR 五棱郭站（离公园远）</span></div></div>
         <div class="it"><div class="t">下午<small>日本 UTC+9</small></div><div class="c">元町散步：<a class="place" data-d="Yahateizaka Slope Hakodate">八幡坂</a>（冬季点灯）→ 教会群看外观 → <a class="place" data-d="Kanemori Red Brick Warehouse">金森红砖仓库</a>（9:30–19:00，买伴手礼）<span class="sub">教堂冬季内部多关闭，只看外观雪景</span></div></div>
         <div class="it"><div class="t">16:30<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Hakodateyama Ropeway">函馆山缆车</a>上山看夜景（¥1,800 往返）<span class="tag need">需现场付费</span><span class="sub">1 月约 16:20 日落，日落后 30 分钟最美；遇强风/暴雪会停运，当天查官网</span></div></div>
-        <div class="it"><div class="t">晚上<small>日本 UTC+9</small></div><div class="c">下山后大门横丁或湾区晚餐</div></div>
+        <div class="it"><div class="t">晚上<small>日本 UTC+9</small></div><div class="c">下山后<a class="place" data-d="Hakodate Asaichi Odori Marked Cross Street">大门横丁</a>或湾区晚餐</div></div>
       </div>
       <div class="navrow"><a class="navbtn" data-o="Hakodate Station" data-d="Hakodateyama Ropeway" data-w="Goryokaku Tower|Yahateizaka Slope Hakodate|Kanemori Red Brick Warehouse" data-m="walking">全天导航 ↗</a></div>
     </div>
@@ -378,7 +446,15 @@
   <!-- D8 -->
   <details class="day">
     <summary><span class="d">D8</span> 1/23（六）函馆朝市 → 返程 <span class="arrow">›</span></summary>
-    <div class="daybody">
+    <div class="daybody"><div class="overview" data-area="函馆市内" data-color="#7a4fb5" data-path="0>1>2" data-points='[["东横INN·函馆站","Toyoko Inn Hakodate Ekimae Asaichi",64,148],["函馆朝市","Hakodate Asaichi",128,110],["函馆机场","Hakodate Airport",240,46]]'>
+      <div class="ov-map"></div>
+      <div class="ov-txt">
+        <div class="ov-h">今日区域 · 函馆市内</div>
+        <div class="ov-d">上午在<b>函馆市内</b>：酒店 → 朝市早餐 → 函馆机场，随后飞离北海道。</div>
+        <div class="ov-c">📍 点圆点可直接导航　｜　机场→羽田→上海的航班见时间线</div>
+      </div>
+    </div>
+      
       <div class="minimap" data-stops='[["函馆朝市","Hakodate Asaichi"],["东横INN","Toyoko Inn Hakodate Ekimae Asaichi"],["函馆机场","Hakodate Airport"]]' data-color="#7a4fb5"></div>
       <div class="tl">
         <div class="it"><div class="t">早上<small>日本 UTC+9</small></div><div class="c"><a class="place" data-d="Hakodate Asaichi">函馆朝市</a>海鲜早餐（1–4 月约 6:00–14:00）<span class="sub">名店排队要趁早</span></div></div>
@@ -510,6 +586,58 @@
   // 电话拨打
   Array.prototype.forEach.call(document.querySelectorAll('.place[data-tel]'), function(a){
     a.href = 'tel:' + a.dataset.tel;
+  });
+
+
+  // ===== 每日区域地图（仅当天游玩范围，跨城铁路不绘）=====
+  Array.prototype.forEach.call(document.querySelectorAll('.overview'), function(el){
+    var color = el.dataset.color || '#c8482e';
+    var pts;
+    try { pts = JSON.parse(el.dataset.points); } catch(e){ return; }
+    var path = (el.dataset.path||'').split('>').filter(function(x){return x!=='';}).map(Number);
+    var s = '<svg viewBox="0 0 300 200" role="img" aria-label="当日区域地图">';
+    // 区域底框 + 街区网格
+    s += '<rect x="6" y="6" width="288" height="188" rx="14" fill="var(--mapbg)" stroke="var(--mapink)" stroke-width="1.5" opacity=".9"/>';
+    s += '<g stroke="var(--mapink)" stroke-width="1" opacity=".14">';
+    for(var gx=48; gx<300; gx+=48) s += '<line x1="'+gx+'" y1="8" x2="'+gx+'" y2="192"/>';
+    for(var gy=48; gy<200; gy+=48) s += '<line x1="8" y1="'+gy+'" x2="292" y2="'+gy+'"/>';
+    s += '</g>';
+    // 当天游览连线（点顺序）
+    if(path.length>1){
+      var seq = path.map(function(i){return pts[i];}).filter(Boolean);
+      var d = seq.map(function(p,i){return (i?'L':'M')+p[2]+' '+p[3];}).join(' ');
+      s += '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>';
+      // 方向箭头（末段中点）
+      if(seq.length>1){
+        var a=seq[seq.length-2], b=seq[seq.length-1];
+        var ang=Math.atan2(b[3]-a[3], b[2]-a[2]), mx=(a[2]+b[2])/2, my=(a[3]+b[3])/2, L=10;
+        var p1x=mx-L*Math.cos(ang-0.5), p1y=my-L*Math.sin(ang-0.5);
+        var p2x=mx-L*Math.cos(ang+0.5), p2y=my-L*Math.sin(ang+0.5);
+        s += '<polygon points="'+mx+','+my+' '+p1x.toFixed(1)+','+p1y.toFixed(1)+' '+p2x.toFixed(1)+','+p2y.toFixed(1)+'" fill="'+color+'"/>';
+      }
+    }
+    // 景点节点（可点击导航）
+    pts.forEach(function(p){
+      var x=p[2], y=p[3], nm=p[0], dq=p[1];
+      var right = x>185;
+      var anchor = right?'end':'start';
+      var tx = right?x-12:x+12;
+      s += '<a class="loc" data-d="'+dq.replace(/"/g,'&quot;')+'">';
+      s += '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
+      s += '<circle cx="'+x+'" cy="'+y+'" r="3" fill="#fff"/>';
+      s += '<text x="'+tx+'" y="'+(y+4)+'" text-anchor="'+anchor+'" font-size="11" font-weight="600" fill="var(--ink)">'+nm+'</text>';
+      s += '</a>';
+    });
+    s += '</svg>';
+    var m = el.querySelector('.ov-map');
+    if(m){
+      m.innerHTML = s;
+      // 动态生成的景点链接需要单独绑定导航
+      Array.prototype.forEach.call(m.querySelectorAll('.loc[data-d]'), function(a){
+        a.href = mapsLink(null, a.dataset.d, null, 'transit');
+        a.target = '_blank'; a.rel = 'noopener';
+      });
+    }
   });
 
   // ===== 每日路线小地图 =====
