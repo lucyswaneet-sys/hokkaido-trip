@@ -147,13 +147,13 @@
   .blkh{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.5px;margin-bottom:4px}
   .mapfold>summary{color:var(--brand);border-bottom-color:var(--brand)}
   .mapimg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:6px}
-  /* 机场贴士整节折叠 */
-  details.fold.airfold{margin-top:0}
-  details.fold.airfold>summary{display:flex;align-items:center;gap:6px;width:100%;font-size:14px;font-weight:700;color:var(--brand);
+  /* 整节折叠（已确认信息 / 机场贴士） */
+  details.fold.airfold,details.fold.secfold{margin-top:0}
+  details.fold.airfold>summary,details.fold.secfold>summary{display:flex;align-items:center;gap:6px;width:100%;font-size:14px;font-weight:700;color:var(--brand);
     background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0}
-  details.fold.airfold>summary::before{font-size:13px;flex:none}
-  details.fold.airfold>summary .atxt{flex:1;min-width:0}
-  details.fold.airfold>summary .asub{font-size:11px;font-weight:400;color:var(--sub);white-space:nowrap;flex:none}
+  details.fold.airfold>summary::before,details.fold.secfold>summary::before{font-size:13px;flex:none}
+  details.fold.airfold>summary .atxt,details.fold.secfold>summary .atxt{flex:1;min-width:0}
+  details.fold.airfold>summary .asub,details.fold.secfold>summary .asub{font-size:11px;font-weight:400;color:var(--sub);white-space:nowrap;flex:none}
 </style>
 </head>
 <body>
@@ -257,6 +257,7 @@
   <!-- 3. 已确认订单 -->
   <h2 class="sec"><span class="n">2</span>已确认信息 · 机票 / 酒店 / 门票</h2>
   <section class="card">
+    <details class="fold secfold"><summary><span class="atxt">已确认订单 · 航班 / 酒店 / 门票</span><span class="asub">点开查看</span></summary>
     <div class="order">
       <h4>✈️ 去程航班 <span class="tag">1/16</span></h4>
       <div class="row">
@@ -322,6 +323,7 @@
         <span>营业 10:00–20:30（上行末班）/ 21:00（下行末班）</span>
       </div>
     </div>
+    </details>
   </section>
 
   <!-- 4. 逐日行程 -->
