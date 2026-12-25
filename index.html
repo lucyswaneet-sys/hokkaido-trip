@@ -252,8 +252,21 @@
   .bul li b{color:var(--ink)}
   .pill{border-radius:999px}
   .mapnote{font-size:12px;color:var(--sub)}
+  details.fold.opfold{margin-top:12px}
+  .oplinks{margin-top:8px;display:flex;flex-direction:column;gap:7px}
+  .oplinks .optip{font-size:12px;color:var(--sub);line-height:1.5;margin-bottom:2px}
+  .oplinks a{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;line-height:1.4;
+    background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;
+    -webkit-tap-highlight-color:transparent;transition:transform .12s,border-color .18s}
+  .oplinks a::after{content:"→";flex:none;font-size:16px;font-weight:900;color:var(--brand)}
+  .oplinks a:active{transform:scale(.985);border-color:var(--brand)}
   footer{font-weight:800;font-size:12px;color:var(--sub)}
 
+  /* 待办分组 */
+  .todogrp{margin:0 0 20px}
+  .todogrp:last-child{margin-bottom:0}
+  .todogrp .tipgh{font-size:14px;margin-bottom:8px}
   /* 待办数字标号 */
   ul.todo li.chk .tn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--m-yellow);
     color:var(--ink);font-size:12px;font-weight:900;display:inline-flex;align-items:center;
@@ -264,13 +277,20 @@
     padding:8px 0;border-bottom:1px dashed var(--line)}
   ul.todo li.chk:last-child{border-bottom:none}
   ul.todo li.chk .ct{flex:1;min-width:0;transition:color .2s,opacity .2s}
+  .todogrp .tipgh{font-size:14px;margin-bottom:8px;justify-content:space-between}
+  .todohead{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:11px;font-weight:900}
+  .todohead .ch{flex:none;width:26px;text-align:center;line-height:1.2}
+  .todohead .ch.p{color:#00a83a}
+  .todohead .ch.l{color:#8a4fd6}
+  .boxes{display:inline-flex;align-items:center;gap:6px;flex:none}
   .box{flex:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
     margin-top:1px;position:relative;-webkit-tap-highlight-color:transparent}
   .box input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-  .box .sq{width:22px;height:22px;border:2px solid var(--ink);border-radius:6px;
+  .box .sq{width:26px;height:26px;border:2px solid var(--ink);border-radius:7px;
     background:var(--card);display:inline-flex;align-items:center;justify-content:center;transition:background .18s,border-color .18s}
-  .box input:checked + .sq{background:var(--brand);border-color:var(--brand)}
-  .box input:checked + .sq::after{content:"✓";color:#fff;font-size:15px;font-weight:900;line-height:1}
+  .box.panda input:checked + .sq{background:#00c946;border-color:#00c946}
+  .box.lucy input:checked + .sq{background:#9b5de5;border-color:#9b5de5}
+  .box input:checked + .sq::after{content:"✓";color:#fff;font-size:16px;font-weight:900;line-height:1}
   ul.todo li.chk.done .ct{color:var(--sub);opacity:.55;text-decoration:line-through}
   ul.todo li.chk.done .ct b{color:var(--sub)}
 
@@ -374,6 +394,15 @@
       <span><i style="background:#e85d9e"></i>D7–8 函馆</span>
     </div>
     <div class="mapnote">🧭 示意地图，点位为相对位置。点城市名可在 Google 地图中打开；逐日行程里可展开当日路线并一键导航。</div>
+    <details class="fold opfold"><summary>❄️ 查 JR / 巴士运行信息</summary>
+      <div class="oplinks">
+        <div class="optip">1 月暴雪可能导致列车延误、停运或高速封路，每天出发前点开核对 👇</div>
+        <a href="https://www3.jrhokkaido.co.jp/webunkou/index.html">🚄 JR 北海道 · 列车运行信息</a>
+        <a href="https://www.jrhokkaido.co.jp/global/cn/index.html">🚄 JR 北海道 · 中文官网</a>
+        <a href="https://www.chuo-bus.co.jp/support/stop/">🚌 北海道中央巴士 · 运行信息</a>
+        <a href="https://www.chuo-bus.co.jp/support/stop/?ope=list&amp;rsn=656&amp;ket=0">🚌 1/18 高速あさひかわ号</a>
+      </div>
+    </details>
   </section>
 
   <!-- 3. 已确认订单 -->
@@ -717,20 +746,27 @@
   <h2 class="sec"><span class="n">4</span>待办清单 ✅</h2>
   <section class="card">
     <details class="fold secfold"><summary><span class="atxt">✅ 待办清单 · 可打勾</span><span class="asub">展开 👆</span></summary>
+        <div class="todogrp">
+      <div class="tipgh"><span class="tipbadge">🎒 行前</span>衣服·物资·现金·退税<span class="todohead"><span class="ch p">🐼</span><span class="ch l">Lucy</span></span></div>
     <ul class="todo">
-      <li class="chk"><span class="tn">1</span><span class="ct">🚄 JR 指定席划位：<b>1/21 北斗20号</b>（全车指定席，旺季提前）</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t1"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">2</span><span class="ct">🚌 <b>1/18 旭川→札幌改搭高速あさひかわ号</b>：19:30 旭川站前发车、21:54 到札幌站前，¥2,500/人；免预约、排队上车，备现金/交通 IC 卡/感应信用卡</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t2"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">3</span><span class="ct">🚡 有珠山缆车 ¥2,000/人（1/20 现场付，已选）</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t3"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">4</span><span class="ct">🌃 函馆山缆车 ¥1,800/人（1/22 现场付）</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t4"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">5</span><span class="ct">💴 备现金：道北巴士、青池不收交通 IC 卡；JR 可用 Suica / Kitaca</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t5"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">6</span><span class="ct">🥾 雪靴或简易冰爪、防风防水外套、帽子手套围巾、暖宝宝</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t6"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">7</span><span class="ct">🔋 充电宝＋保温口袋（低温下手机掉电快）</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t7"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">8</span><span class="ct">🏨 东横 INN 若非官网信用卡预订，提前告知酒店会晚到</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t8"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">9</span><span class="ct">❄️ 每天出发前查 JR 北海道与北海道中央巴士运行信息（1 月暴雪可能延误/停运/高速封路）</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t9"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">10</span><span class="ct">🌬️ 1/22 当天查函馆山缆车运行状况（强风/暴雪会停驶）</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t10"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">11</span><span class="ct">🛍️ 准备好专门收放小票的袋子，收集好所有购物小票，1/23 带去羽田 T2 退税</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t11"><span class="sq"></span></label></li>
-      <li class="chk"><span class="tn">12</span><span class="ct">🧾 退税：所有免税商品与收据随身带到 1/23 羽田 T2，<b>先办海关确认再托运</b>；提前装好 Visit Japan Web</span><label class="box" title="完成后点此打勾"><input type="checkbox" data-k="t12"><span class="sq"></span></label></li>
+      <li class="chk"><span class="tn">1</span><span class="ct">🥾 雪靴或简易冰爪、防风防水外套、帽子手套围巾、暖宝宝</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t1"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t1"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">2</span><span class="ct">🔋 充电宝＋保温口袋（低温下手机掉电快）</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t2"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t2"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">3</span><span class="ct">💴 备现金：道北巴士、青池不收交通 IC 卡；JR 可用 Suica / Kitaca</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t3"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t3"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">4</span><span class="ct">🚌 <b>1/18 旭川→札幌改搭高速あさひかわ号</b>：19:30 旭川站前发车、21:54 到札幌站前，¥2,500/人；免预约、排队上车，备现金/交通 IC 卡/感应信用卡</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t4"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t4"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">5</span><span class="ct">🏨 东横 INN 若非官网信用卡预订，提前告知酒店会晚到</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t5"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t5"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">6</span><span class="ct">🌬️ 1/22 当天查函馆山缆车运行状况（强风/暴雪会停驶）</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t7"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t7"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">7</span><span class="ct">🛍️ 准备好专门收放小票的袋子，收集好所有购物小票，1/23 带去羽田 T2 退税</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t8"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t8"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">8</span><span class="ct">🧾 退税：所有免税商品与收据随身带到 1/23 羽田 T2，<b>先办海关确认再托运</b>；提前装好 Visit Japan Web</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t9"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t9"><span class="sq"></span></label></span></li>
     </ul>
+    </div>
+    <div class="todogrp">
+      <div class="tipgh"><span class="tipbadge">🎫 门票</span>各地门票 / 车票<span class="todohead"><span class="ch p">🐼</span><span class="ch l">Lucy</span></span></div>
+    <ul class="todo">
+      <li class="chk"><span class="tn">9</span><span class="ct">🚡 有珠山缆车 ¥2,000/人（1/20 现场付，已选）</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t10"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t10"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">10</span><span class="ct">🚄 JR 指定席划位：<b>1/21 北斗20号</b>（全车指定席，旺季提前）</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t11"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t11"><span class="sq"></span></label></span></li>
+      <li class="chk"><span class="tn">11</span><span class="ct">🌃 函馆山缆车 ¥1,800/人（1/22 现场付）</span><span class="boxes"><label class="box panda" title="🐼 熊猫完成点此打勾"><input type="checkbox" data-k="p_t12"><span class="sq"></span></label><label class="box lucy" title="Lucy 完成点此打勾"><input type="checkbox" data-k="l_t12"><span class="sq"></span></label></span></li>
+    </ul>
+    </div>
     </details>
   </section>
 
@@ -1012,18 +1048,26 @@
   });
 
   // ===== 待办勾选（点击方框打勾 + 本地记住状态）=====
-  var todoKey = 'hokkaido_todo_v1', savedTodo = {};
+  var todoKey = 'hokkaido_todo_v2', savedTodo = {};
   try { savedTodo = JSON.parse(localStorage.getItem(todoKey) || '{}'); } catch(e){}
   Array.prototype.forEach.call(document.querySelectorAll('ul.todo li.chk'), function(li){
-    var cb = li.querySelector('input[type=checkbox]');
-    if (!cb) return;
-    var k = cb.getAttribute('data-k');
-    if (savedTodo[k]) { cb.checked = true; li.classList.add('done'); }
-    cb.addEventListener('change', function(){
-      li.classList.toggle('done', cb.checked);
-      savedTodo[k] = cb.checked;
-      try { localStorage.setItem(todoKey, JSON.stringify(savedTodo)); } catch(e){}
+    var cbs = li.querySelectorAll('input[type=checkbox]');
+    if (!cbs.length) return;
+    function sync(){
+      var all = true;
+      Array.prototype.forEach.call(cbs, function(c){ if (!c.checked) all = false; });
+      li.classList.toggle('done', all);
+    }
+    Array.prototype.forEach.call(cbs, function(cb){
+      var k = cb.getAttribute('data-k');
+      if (savedTodo[k]) cb.checked = true;
+      cb.addEventListener('change', function(){
+        savedTodo[k] = cb.checked;
+        try { localStorage.setItem(todoKey, JSON.stringify(savedTodo)); } catch(e){}
+        sync();
+      });
     });
+    sync();
   });
 
   tick();
